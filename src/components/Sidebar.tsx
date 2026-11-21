@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { SUBJECTS, slug } from "@/data/subjects";
+import Logo from "@/components/Logo";
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -44,8 +45,11 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 
 function Brand() {
   return (
-    <Link href="/" className="text-base font-semibold tracking-tight">
-      TWOFIVE<span className="text-accent">NINE</span>
+    <Link href="/" className="flex items-center gap-2.5 text-base font-semibold tracking-tight">
+      <Logo size={28} />
+      <span>
+        TWOFIVE<span className="text-accent">NINE</span>
+      </span>
     </Link>
   );
 }
@@ -57,7 +61,7 @@ export default function Sidebar() {
     <>
       {/* Desktop: fixed column */}
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-surface px-4 py-6 lg:flex">
-        <div className="mb-8 px-3">
+        <div className="mb-8 px-2">
           <Brand />
         </div>
         <NavLinks />
