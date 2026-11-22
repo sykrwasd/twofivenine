@@ -1,0 +1,36 @@
+# CLAUDE.md: TWOFIVENINE
+
+@AGENTS.md
+
+## What this is
+
+A Next.js 16 + React 19 + Tailwind 4 study app for the user's CS259 subjects. It reuses the mock-exam template from `../arab` (papers, Practice and Real modes, timer, question grid, review, history), but without audio or translations. There is no database: attempts and history live in `localStorage`. Run it with `npm run dev`.
+
+## Rules for content
+
+- **Theory and concept questions only.** No calculation questions and no "which formula is this" items, for every subject. Formulas may appear in the notes.
+- Every note, question and term comes from the subject's lecture slides. Give each question an explanation and, where known, the slide number.
+- If anything disagrees with the slides or the lecturer, they win.
+
+## File layout
+
+| Path | What it holds |
+|---|---|
+| `src/data/subjects.ts` | Sidebar subjects. Set `ready: true` once a subject has content |
+| `src/courses/types.ts` | `Course`, `Chapter` (note blocks), `Mcq`, `Tf`, `Term`, `Paper` |
+| `src/courses/<slug>/` | One folder per subject: `chapters.ts` (notes), `questions.ts` (`MCQ`, `TF`), `terms.ts`, `index.ts` (course + papers) |
+| `src/courses/index.ts` | `COURSES` registry keyed by slug |
+| `src/lib/exams.ts` | Builds each paper from the pools with a seeded PRNG: 30 MCQ + 20 T/F, 2 pts each, out of 100, pass 50, 60 minutes |
+| `src/lib/storage.ts`, `history.ts` | Saved attempts, history and answer log, keyed per subject |
+| `src/components/ExamRunner.tsx`, `QuestionView.tsx` | Exam UI ported from arab |
+| `src/app/[subject]/…` | Overview, `notes/[chapter]`, `terms`, `history`, `exam/[id]` and `exam/[id]/practice` |
+
+## Adding a subject
+
+1. Extract the slide text (`.pptx` is a zip; read `ppt/slides/slideN.xml`). Look at slide images for formulas or tables that aren't text.
+2. Create `src/courses/<slug>/` like `isp560`, register it in `src/courses/index.ts`, and set `ready: true` in `subjects.ts`.
+3. Each paper's chapters need at least 30 MCQ and 20 T/F in the pool. Keep T/F roughly half true.
+
+## Testing
+
+Run `npx tsc --noEmit`, `npx eslint` and `npx next build`. Then check the data: copy `src/lib` and `src/courses` to the scratchpad, rewrite `@/` imports to relative paths, compile with `tsc --module commonjs`, and assert that every paper has 50 questions (30/20), every MCQ has 4 distinct options, and there are no duplicate questions. Smoke-test in the browser: practice reveals the answer at once, a real paper answers all 50 and submits, the result survives a reload, history lists the attempt, terms search works, and there's no horizontal scroll at 375px.

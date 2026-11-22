@@ -27,7 +27,9 @@ export default function Home() {
             </div>
             <h3 className="mt-3 text-lg font-semibold tracking-tight">{s.code}</h3>
             <p className="mt-1 text-sm text-muted">{s.name}</p>
-            <div className="mt-5 border-t border-line pt-4 text-xs text-muted">No content yet</div>
+            <div className={`mt-5 border-t border-line pt-4 text-xs ${s.ready ? "font-medium text-accent" : "text-muted"}`}>
+              {s.ready ? "Notes, key terms and mock papers" : "No content yet"}
+            </div>
           </Link>
         ))}
       </div>

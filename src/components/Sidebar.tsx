@@ -23,7 +23,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
       {SUBJECTS.map((s) => {
         const href = `/${slug(s.code)}`;
         const active = pathname === href || pathname.startsWith(`${href}/`);
-        return (
+        return [
           <Link key={s.code} href={href} onClick={onNavigate} className={item(href, active)}>
             <span
               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[10px] font-semibold ${
@@ -36,8 +36,30 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
               <span className="block">{s.code}</span>
               {s.name && <span className="block truncate text-xs font-normal text-muted">{s.name}</span>}
             </span>
-          </Link>
-        );
+          </Link>,
+          active && s.ready && (
+            <div key={`${s.code}-sub`} className="mb-1 ml-[1.6rem] flex flex-col border-l border-line pl-3">
+              {[
+                ["Overview", href],
+                ["Notes", `${href}/notes/1`],
+                ["Key terms", `${href}/terms`],
+                ["Previous tries", `${href}/history`],
+              ].map(([label, to]) => {
+                const here = label === "Notes" ? pathname.startsWith(`${href}/notes`) : pathname === to;
+                return (
+                  <Link
+                    key={label}
+                    href={to}
+                    onClick={onNavigate}
+                    className={`rounded-md px-2 py-1.5 text-[13px] transition ${here ? "font-semibold text-accent" : "text-muted hover:text-foreground"}`}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </div>
+          ),
+        ];
       })}
     </nav>
   );
@@ -68,7 +90,7 @@ export default function Sidebar() {
       </aside>
 
       {/* Mobile: top bar + drawer */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-surface px-4 py-3 lg:hidden">
+      <header className="relative z-30 flex items-center justify-between border-b border-line bg-surface px-4 py-3 lg:hidden">
         <Brand />
         <button
           type="button"
