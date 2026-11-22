@@ -11,7 +11,7 @@ export type Subject = {
 export const SUBJECTS: Subject[] = [
   { code: "ISP543", name: "Knowledge Based Systems" },
   { code: "ISP560", name: "Machine Learning", ready: true },
-  { code: "ISP565", name: "Data Mining" },
+  { code: "ISP565", name: "Data Mining", ready: true },
   { code: "ISP568", name: "Fuzzy Logic Systems" },
   { code: "DSC651", name: "Data Representation and Reporting Techniques" },
 ];
