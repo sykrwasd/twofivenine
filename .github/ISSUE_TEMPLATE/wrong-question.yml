@@ -1,0 +1,31 @@
+name: Wrong or unclear question
+description: A question, answer or explanation is wrong, unclear or not from the slides.
+title: "[Question] "
+labels: ["question-fix"]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: Subject
+      placeholder: ISP560
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Paper and question
+      placeholder: "Paper A, Q12"
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: Copy the question text.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong?
+      description: Say what the right answer or wording should be, and where in the slides it comes from (topic and slide number).
+    validations:
+      required: true

@@ -21,9 +21,12 @@ A Next.js 16 + React 19 + Tailwind 4 study app for the user's CS259 subjects. It
 | `src/courses/<slug>/` | One folder per subject: `chapters.ts` (notes), `questions.ts` (`MCQ`, `TF`), `terms.ts`, `index.ts` (course + papers) |
 | `src/courses/index.ts` | `COURSES` registry keyed by slug |
 | `src/lib/exams.ts` | Builds each paper from the pools with a seeded PRNG: 30 MCQ + 20 T/F, 2 pts each, out of 100, pass 50, 60 minutes |
-| `src/lib/storage.ts`, `history.ts` | Saved attempts, history and answer log, keyed per subject |
+| `src/lib/storage.ts`, `history.ts` | Saved attempts and the answer log behind the progress stats, keyed per subject |
 | `src/components/ExamRunner.tsx`, `QuestionView.tsx` | Exam UI ported from arab |
-| `src/app/[subject]/…` | Overview, `notes/[chapter]`, `terms`, `history`, `exam/[id]` and `exam/[id]/practice` |
+| `src/app/contribute`, `CONTRIBUTING.md`, `src/data/prompt.ts` | Contribution guide. Students contribute by pasting `buildPrompt()` plus their slides into an AI and sending the output as a GitHub issue. Empty subjects show `ContributeCard` with the prompt filled in |
+| `src/data/resources.ts`, `public/resources/<slug>/` | Each subject's *Resources*: three folders, Senior's Project (`project`), Past Year Questions (`pyq`) and Lecture Notes (`notes`) |
+| `.github/ISSUE_TEMPLATE/`, `src/data/site.ts` | Issue forms (wrong question, bug, subject material, resource) and the prefilled links to them |
+| `src/app/[subject]/…` | Overview, `notes/[chapter]`, `terms`, `history`, `exam/[id]` and `exam/[id]/practice` (no history page; the answer log only feeds the progress stats) |
 
 ## Adding a subject
 
@@ -33,4 +36,4 @@ A Next.js 16 + React 19 + Tailwind 4 study app for the user's CS259 subjects. It
 
 ## Testing
 
-Run `npx tsc --noEmit`, `npx eslint` and `npx next build`. Then check the data: copy `src/lib` and `src/courses` to the scratchpad, rewrite `@/` imports to relative paths, compile with `tsc --module commonjs`, and assert that every paper has 50 questions (30/20), every MCQ has 4 distinct options, and there are no duplicate questions. Smoke-test in the browser: practice reveals the answer at once, a real paper answers all 50 and submits, the result survives a reload, history lists the attempt, terms search works, and there's no horizontal scroll at 375px.
+Run `npx tsc --noEmit`, `npx eslint` and `npx next build`. Then check the data: copy `src/lib` and `src/courses` to the scratchpad, rewrite `@/` imports to relative paths, compile with `tsc --module commonjs`, and assert that every paper has 50 questions (30/20), every MCQ has 4 distinct options, and there are no duplicate questions. Smoke-test in the browser: practice reveals the answer at once, a real paper answers all 50 and submits, the result survives a reload, terms search works, and there's no horizontal scroll at 375px.

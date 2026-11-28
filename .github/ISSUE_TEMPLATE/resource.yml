@@ -1,0 +1,29 @@
+name: Resource for a subject
+description: Share a senior's project, past year questions or lecture notes for a subject.
+title: "[Resource] "
+labels: ["resource"]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: Subject
+      placeholder: ISP565
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Senior's project
+        - Past year questions
+        - Lecture notes
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Link or file
+      description: Paste a link, or attach the file. Say where it's from (lecturer, senior, year).
+    validations:
+      required: true

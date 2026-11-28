@@ -36,7 +36,6 @@ export type Course = {
   slug: string;
   code: string;
   name: string;
-  lecturers: string;
   chapters: Chapter[];
   mcq: Mcq[];
   tf: Tf[];

@@ -1,35 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f6f7;
-  --surface: #ffffff;
-  --surface-2: #fafafa;
-  --border: #e4e4e7;
-  --foreground: #18181b;
-  --muted: #71717a;
-  --accent: #0a6a5f;
-  --accent-soft: #e3f1ee;
-  --ok: #15803d;
-  --ok-soft: #e9f7ee;
-  --bad: #b91c1c;
-  --bad-soft: #fdeaea;
+  /* Dark (default): deep navy surfaces, blue accent. */
+  color-scheme: dark;
+  --background: #0a1020;
+  --surface: #10192e;
+  --surface-2: #16213a;
+  --border: #23304d;
+  --foreground: #e7eefc;
+  --muted: #93a3c2;
+  --accent: #4f8cff;
+  --accent-soft: #15254a;
+  --ok: #4ade80;
+  --ok-soft: #11281d;
+  --bad: #f87171;
+  --bad-soft: #2c1518;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b0b0d;
-    --surface: #141417;
-    --surface-2: #1b1b1f;
-    --border: #2a2a30;
-    --foreground: #ededf0;
-    --muted: #9a9aa4;
-    --accent: #3fb8a6;
-    --accent-soft: #112622;
-    --ok: #4ade80;
-    --ok-soft: #12241a;
-    --bad: #f87171;
-    --bad-soft: #2a1214;
-  }
+/* Light, when chosen with the theme toggle: white surfaces on a faint blue background. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f3f7ff;
+  --surface: #ffffff;
+  --surface-2: #f5f8fe;
+  --border: #dde5f3;
+  --foreground: #0f1b33;
+  --muted: #5d6b86;
+  --accent: #2563eb;
+  --accent-soft: #e3ecff;
+  --ok: #15803d;
+  --ok-soft: #e7f6ec;
+  --bad: #c2261c;
+  --bad-soft: #fdecea;
 }
 
 @theme inline {

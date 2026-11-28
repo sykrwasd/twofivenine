@@ -8,6 +8,8 @@ import { SUBJECTS, findSubject, slug } from "@/data/subjects";
 import { DURATION_MINUTES, PASS_MARK, SECTIONS, TOTAL_POINTS, examsFor } from "@/lib/exams";
 import ExamCardStatus from "@/components/ExamCardStatus";
 import Progress from "@/components/Progress";
+import ContributeCard from "@/components/ContributeCard";
+import Resources from "@/components/Resources";
 
 export function generateStaticParams() {
   return SUBJECTS.map((s) => ({ subject: slug(s.code) }));
@@ -40,18 +42,15 @@ async function SubjectContent({ params }: Pick<PageProps<"/[subject]">, "params"
         </p>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{subject.code}</h1>
         {subject.name && <p className="mt-2 text-[15px] text-muted">{subject.name}</p>}
-        {course && <p className="mt-1 text-xs text-muted">Lecturers: {course.lecturers}</p>}
       </header>
 
       {course ? (
         <CourseHome course={course} />
       ) : (
-        <section className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center sm:p-12">
-          <p className="text-sm font-semibold">No content yet</p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-            Notes and mock tests for {subject.code} will appear here once the lecture slides are added.
-          </p>
-        </section>
+        <div className="space-y-10">
+          <ContributeCard subject={subject} />
+          <Resources code={subject.code} />
+        </div>
       )}
     </main>
   );
@@ -107,9 +106,6 @@ function CourseHome({ course }: { course: Course }) {
       <section>
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
           <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">Mock papers</h2>
-          <Link href={`${base}/history`} className="text-sm font-medium text-muted transition hover:text-accent">
-            Previous tries →
-          </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {exams.map((exam) => (
@@ -150,6 +146,8 @@ function CourseHome({ course }: { course: Course }) {
           ))}
         </div>
       </section>
+
+      <Resources code={course.code} />
 
       <footer className="text-xs text-muted">
         Unofficial study material built from the {course.code} lecture slides. If anything here disagrees with the slides or your lecturer, they win.

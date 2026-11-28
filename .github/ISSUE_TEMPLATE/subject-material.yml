@@ -1,0 +1,19 @@
+name: Material for a subject
+description: Share lecture slides or questions so a subject can be added.
+title: "[Subject] "
+labels: ["new-subject"]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: Subject code and name
+      placeholder: ISP542 Fundamentals of Artificial Intelligence
+    validations:
+      required: true
+  - type: textarea
+    id: material
+    attributes:
+      label: Slides or questions
+      description: Attach the lecture slides (drag files here) or paste questions with their answers and explanations.
+    validations:
+      required: true

@@ -20,7 +20,7 @@ import {
   type Response,
 } from "@/lib/exams";
 import { activeSnapshot, attemptId, clear, save, serverSnapshot, subscribe, type Saved } from "@/lib/storage";
-import { appendHistory, recordAnswers } from "@/lib/history";
+import { recordAnswers } from "@/lib/history";
 import QuestionView from "@/components/QuestionView";
 
 const DURATION_MS = DURATION_MINUTES * 60 * 1000;
@@ -37,6 +37,7 @@ export default function ExamRunner({ exam, mode = "real" }: { exam: Exam; mode?:
   const practice = mode === "practice";
   const storeId = attemptId(exam.key, mode);
   const home = `/${exam.subject}`;
+  const source = useMemo(() => ({ subject: exam.subject.toUpperCase(), paper: exam.title.split(":")[0] }), [exam]);
 
   const [index, setIndex] = useState(0);
   // 0 until the first tick: reading the clock during prerender isn't allowed.
@@ -69,19 +70,8 @@ export default function ExamRunner({ exam, mode = "real" }: { exam: Exam; mode?:
   const submit = useCallback(() => {
     if (!state || state.submitted) return;
     // Computed outside the state updater: updaters must stay pure, and
-    // recording history is a side effect that should happen exactly once.
+    // recording answers is a side effect that should happen exactly once.
     const result = grade(shuffledExam, state.answers);
-    appendHistory({
-      subject: exam.subject,
-      examKey: exam.key,
-      examTitle: exam.title,
-      submittedAt: new Date().toISOString(),
-      earned: result.earned,
-      correct: result.correct,
-      answered: result.answered,
-      total: shuffledExam.questions.length,
-      mode,
-    });
     recordAnswers(
       shuffledExam.questions
         .filter((q) => isAnswered(q, state.answers[q.n]) && !state.checked.includes(q.n))
@@ -243,7 +233,7 @@ export default function ExamRunner({ exam, mode = "real" }: { exam: Exam; mode?:
           <h2 className="mt-10 mb-4 text-sm font-semibold tracking-wide text-muted uppercase">Review all answers</h2>
           <div className="space-y-4">
             {orderedQuestions.map((question) => (
-              <QuestionView key={question.n} question={question} response={answers[question.n]} onChange={() => {}} review />
+              <QuestionView source={source} key={question.n} question={question} response={answers[question.n]} onChange={() => {}} review />
             ))}
           </div>
 
@@ -259,7 +249,7 @@ export default function ExamRunner({ exam, mode = "real" }: { exam: Exam; mode?:
       ) : (
         <div className="mx-auto flex max-w-6xl gap-6 px-4 py-6 sm:px-6 sm:py-10">
           <main className="min-w-0 flex-1 space-y-4">
-            <QuestionView question={q} response={answers[q.n]} onChange={(r) => answer(q, r)} review={practice && checked.has(q.n)} />
+            <QuestionView source={source} question={q} response={answers[q.n]} onChange={(r) => answer(q, r)} review={practice && checked.has(q.n)} />
 
             <div className="flex items-center gap-3">
               <button type="button" onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0} className={`${btn} disabled:cursor-not-allowed disabled:opacity-40`}>

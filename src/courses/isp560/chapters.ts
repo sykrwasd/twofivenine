@@ -1,6 +1,6 @@
 import type { Chapter } from "../types";
 
-// Notes condensed from the ISP560 lecture slides (Dr Azlin Ahmad, Dr Nor Nadiah Yusof).
+// Notes condensed from the ISP560 lecture slides.
 // Formulas that are pictures on the slides are written out here; slide numbers are in the headings.
 
 export const CHAPTERS: Chapter[] = [

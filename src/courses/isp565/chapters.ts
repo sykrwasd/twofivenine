@@ -1,6 +1,6 @@
 import type { Chapter } from "../types";
 
-// Notes condensed from the ISP565 lecture slides (Shuzlina Abdul Rahman, Sofianita Mutalib, Siti Nur Kamaliah Kamarudin).
+// Notes condensed from the ISP565 lecture slides.
 // Several decks make up each chapter, so headings name the deck: "1b" = Topic 1b, "3.2" = Topic 3 part 2.
 
 export const CHAPTERS: Chapter[] = [

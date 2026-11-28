@@ -10,7 +10,6 @@ export const ISP565: Course = {
   slug: "isp565",
   code: "ISP565",
   name: "Data Mining",
-  lecturers: "Shuzlina Abdul Rahman, Sofianita Mutalib, Siti Nur Kamaliah Kamarudin",
   chapters: CHAPTERS,
   mcq: [...MCQ_A, ...MCQ_B],
   tf: [...TF_A, ...TF_B],

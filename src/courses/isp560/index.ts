@@ -7,7 +7,6 @@ export const ISP560: Course = {
   slug: "isp560",
   code: "ISP560",
   name: "Machine Learning",
-  lecturers: "Dr Azlin Ahmad, Dr Nor Nadiah Yusof",
   chapters: CHAPTERS,
   mcq: MCQ,
   tf: TF,

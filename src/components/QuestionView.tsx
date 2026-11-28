@@ -2,6 +2,7 @@
 
 import type { Question, Response } from "@/lib/exams";
 import { isCorrect, pointsFor, sectionForType } from "@/lib/exams";
+import { questionReportUrl } from "@/data/site";
 
 type Props = {
   question: Question;
@@ -9,6 +10,8 @@ type Props = {
   onChange: (r: Response) => void;
   /** Review mode locks the options and reveals the answer and explanation. */
   review?: boolean;
+  /** Subject code and paper title, for the "Report this question" link. */
+  source?: { subject: string; paper: string };
 };
 
 const PROMPT: Record<Question["type"], string> = {
@@ -16,7 +19,7 @@ const PROMPT: Record<Question["type"], string> = {
   tf: "Is this statement true or false?",
 };
 
-export default function QuestionView({ question: q, response, onChange, review = false }: Props) {
+export default function QuestionView({ question: q, response, onChange, review = false, source }: Props) {
   const section = sectionForType(q.type);
   const picked = response ?? [];
   const got = isCorrect(q, response);
@@ -91,10 +94,22 @@ export default function QuestionView({ question: q, response, onChange, review =
             {got ? "Correct · Explanation" : picked.length ? "Incorrect · Explanation" : "Not answered · Explanation"}
           </p>
           <p className="text-sm leading-relaxed whitespace-pre-line">{q.explanation}</p>
-          <p className="mt-2 text-xs text-muted">
-            Chapter {q.ch}
-            {q.slide ? ` · slide ${q.slide}` : ""}
-          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <span>
+              Chapter {q.ch}
+              {q.slide ? ` · slide ${q.slide}` : ""}
+            </span>
+            {source && (
+              <a
+                href={questionReportUrl(source.subject, `${source.paper}, Q${q.n}`, q.text)}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium underline-offset-2 hover:text-foreground hover:underline"
+              >
+                Report this question
+              </a>
+            )}
+          </div>
         </div>
       )}
     </article>

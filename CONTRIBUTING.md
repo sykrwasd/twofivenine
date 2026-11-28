@@ -1,0 +1,30 @@
+# Contributing to TWOFIVENINE
+
+TWOFIVENINE is a study room for every core subject in CS259, from Part 1 to Part 7. Each subject already has a page, and anyone from any Part can add to it. You can help without writing any code. The same guide is on the site at `/contribute`.
+
+## 1. Add a subject
+
+1. Open the subject's page on the site. Its **Help build** card has an AI prompt with the subject already filled in. Copy it.
+2. In Claude or ChatGPT, attach all the lecture slides for the subject and paste the prompt.
+3. Open a **Material for a subject** issue and paste the AI's answer. Attach the slides too, so the content can be checked against them.
+
+The prompt asks for notes, key terms, and at least 60 multiple-choice and 40 true/false questions. The questions are:
+
+- theory and concepts only: no calculations and no "which formula is this";
+- taken from the slides only;
+- each given an explanation that cites the topic and slide;
+- multiple choice with exactly one right answer and three plausible wrong ones;
+- true/false roughly half true.
+
+Its output is four files for `src/courses/<slug>/`: `chapters.ts`, `questions.ts`, `terms.ts` and `index.ts`. A maintainer checks them, registers the subject in `src/courses/index.ts`, sets `ready: true` in `src/data/subjects.ts`, and runs `npx tsc --noEmit`, `npx eslint` and `npx next build`.
+
+Comfortable with git? You can open a pull request with those steps yourself.
+
+## 2. Share resources
+
+Every subject has three resource folders: **Senior's Project**, **Past Year Questions** and **Lecture Notes**. Open a **Resource for a subject** issue with a link (a Google Drive folder works) or the file, and say where it's from. Resources are listed in `src/data/resources.ts` and show up in the subject's *Resources* section. Files go in `public/resources/<slug>/`.
+
+## 3. Report a problem
+
+- **Wrong or unclear question**: after answering, click *Report this question*. It opens an issue with the question filled in. Say what the right answer should be and which slide shows it.
+- **Bug**: open a **Bug report** issue with the page, what happened, and your device and browser.

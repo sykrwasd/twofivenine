@@ -1,0 +1,109 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PromptBox from "@/components/PromptBox";
+import { buildPrompt } from "@/data/prompt";
+import { REPO_URL, bugUrl, issueUrl } from "@/data/site";
+import { SUBJECTS, slug } from "@/data/subjects";
+
+export const metadata: Metadata = {
+  title: "Contribute · TWOFIVENINE",
+  description: "Add a subject with an AI prompt, share notes and past papers, or report a problem.",
+};
+
+function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-6 rounded-2xl border border-line bg-surface p-5 sm:p-6">
+      <p className="text-xs font-semibold tracking-wide text-accent uppercase">{eyebrow}</p>
+      <h2 className="mt-1 text-lg font-semibold tracking-tight">{title}</h2>
+      <div className="mt-3 space-y-4 text-sm leading-relaxed text-muted">{children}</div>
+    </section>
+  );
+}
+
+const btn = "inline-flex rounded-lg border border-line bg-surface-2 px-3.5 py-2 text-sm font-semibold text-foreground transition hover:border-accent";
+
+export default function ContributePage() {
+  const waiting = SUBJECTS.filter((s) => !s.ready);
+
+  return (
+    <main className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
+      <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold tracking-wide text-accent uppercase">
+        Contribute
+      </p>
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Help the next batch</h1>
+      <p className="mt-3 text-[15px] leading-relaxed text-muted">
+        TWOFIVENINE is for every CS259 subject, from Part 1 to Part 7. Whatever Part you&apos;re in, you can add your subject, share resources, or tell us
+        when something is wrong. No coding needed.
+      </p>
+
+      <div className="mt-8 space-y-5">
+        <Section id="subject" eyebrow="1 · Add a subject" title="Turn your slides into notes and quizzes">
+          <ol className="list-decimal space-y-1.5 pl-5 marker:text-accent">
+            <li>Copy the prompt. For a prompt with your subject already filled in, open its page from the list below.</li>
+            <li>In Claude or ChatGPT, attach all the lecture slides for the subject and paste the prompt.</li>
+            <li>
+              Send the answer and the slides through a{" "}
+              <a href={issueUrl("subject-material.yml", "[Subject] ")} target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">
+                GitHub issue
+              </a>
+              . It gets checked and added.
+            </li>
+          </ol>
+          <PromptBox prompt={buildPrompt()} />
+          <p className="text-xs">
+            The prompt asks for theory and concept questions only, straight from the slides, each with an explanation and slide number.
+          </p>
+          <div>
+            <p className="mb-2 text-xs font-semibold tracking-wide uppercase">Subjects waiting ({waiting.length})</p>
+            <div className="flex flex-wrap gap-2">
+              {waiting.map((s) => (
+                <Link
+                  key={s.code}
+                  href={`/${slug(s.code)}`}
+                  title={s.name}
+                  className="rounded-lg border border-line bg-surface-2 px-2.5 py-1 text-xs font-medium text-foreground transition hover:border-accent"
+                >
+                  {s.code}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        <Section id="resources" eyebrow="2 · Resources" title="Share projects, past years and notes">
+          <p>
+            Every subject has three resource folders: <span className="font-medium text-foreground">Senior&apos;s Project</span>,{" "}
+            <span className="font-medium text-foreground">Past Year Questions</span> and <span className="font-medium text-foreground">Lecture Notes</span>.
+            Share a link (e.g. a Google Drive folder) or a file, and say where it&apos;s from.
+          </p>
+          <a href={issueUrl("resource.yml", "[Resource] ")} target="_blank" rel="noreferrer" className={btn}>
+            Share a resource
+          </a>
+        </Section>
+
+        <Section id="report" eyebrow="3 · Report a problem" title="Found a mistake?">
+          <p>
+            If a question, answer or explanation is wrong, use <span className="font-medium text-foreground">Report this question</span> under it after
+            you answer. It opens a GitHub issue with the question filled in. For anything else that doesn&apos;t work, file a bug.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <a href={issueUrl("wrong-question.yml", "[Question] ")} target="_blank" rel="noreferrer" className={btn}>
+              Report a wrong question
+            </a>
+            <a href={bugUrl()} target="_blank" rel="noreferrer" className={btn}>
+              Report a bug
+            </a>
+          </div>
+        </Section>
+      </div>
+
+      <p className="mt-6 text-xs text-muted">
+        Everything happens on{" "}
+        <a href={REPO_URL} target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">
+          GitHub
+        </a>
+        ; you need a free account to open an issue.
+      </p>
+    </main>
+  );
+}

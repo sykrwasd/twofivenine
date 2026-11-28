@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { CURRENT_PART, PARTS, SUBJECTS, slug, type Subject } from "@/data/subjects";
 import Logo from "@/components/Logo";
+import ThemeToggle from "@/components/ThemeToggle";
+import { bugUrl } from "@/data/site";
 
 const item = (active: boolean) =>
   `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
@@ -54,7 +56,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
               ["Overview", href],
               ["Notes", `${href}/notes/1`],
               ["Key terms", `${href}/terms`],
-              ["Previous tries", `${href}/history`],
+              ["Resources", `${href}#resources`],
             ].map(([label, to]) => {
               const here = label === "Notes" ? pathname.startsWith(`${href}/notes`) : pathname === to;
               return (
@@ -80,6 +82,10 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
         <span className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-surface-2 text-xs">⌂</span>
         Home
       </Link>
+      <Link href="/contribute" onClick={onNavigate} className={item(pathname === "/contribute")}>
+        <span className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-surface-2 text-xs">+</span>
+        Contribute
+      </Link>
       {PARTS.map(({ part, subjects }) => {
         const open = isOpen(part);
         return (
@@ -90,10 +96,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
               aria-expanded={open}
               className="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-1.5 text-[11px] font-semibold tracking-wide text-muted uppercase transition hover:text-foreground"
             >
-              <span>
-                Part {part}
-                {part === CURRENT_PART && <span className="ml-2 rounded bg-accent-soft px-1.5 py-0.5 text-[9px] text-accent">Now</span>}
-              </span>
+              <span>Part {part}</span>
               <span className="text-[10px] font-normal normal-case">
                 {subjects.length} {open ? "▾" : "▸"}
               </span>
@@ -108,6 +111,14 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         );
       })}
+      <a
+        href={bugUrl(pathname)}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-4 rounded-md px-3 py-1.5 text-xs text-muted transition hover:text-foreground"
+      >
+        Report a problem ↗
+      </a>
     </nav>
   );
 }
@@ -130,8 +141,9 @@ export default function Sidebar() {
     <>
       {/* Desktop: fixed column; the subject list scrolls on its own. */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-surface px-4 pt-6 lg:flex">
-        <div className="mb-6 px-2">
+        <div className="mb-6 flex items-center justify-between px-2">
           <Brand />
+          <ThemeToggle />
         </div>
         <NavLinks />
       </aside>
@@ -139,14 +151,17 @@ export default function Sidebar() {
       {/* Mobile: top bar + drawer */}
       <header className="relative z-30 flex items-center justify-between border-b border-line bg-surface px-4 py-3 lg:hidden">
         <Brand />
-        <button
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open menu"
           className="rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-sm font-medium"
         >
           Menu
-        </button>
+          </button>
+        </div>
       </header>
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden">

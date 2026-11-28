@@ -15,7 +15,7 @@ function SubjectCard({ s }: { s: Subject }) {
       <h3 className="mt-3 text-lg font-semibold tracking-tight">{s.code}</h3>
       <p className="mt-1 text-sm text-muted">{s.name}</p>
       <div className={`mt-auto pt-5 text-xs ${s.ready ? "font-medium text-accent" : "text-muted"}`}>
-        <div className="border-t border-line pt-4">{s.ready ? "Notes, key terms and mock papers" : "No content yet"}</div>
+        <div className="border-t border-line pt-4">{s.ready ? "Notes, key terms and mock papers" : "No questions yet · contributions welcome"}</div>
       </div>
     </Link>
   );
@@ -36,6 +36,13 @@ export default function Home() {
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
           Notes and mock tests for each subject, built from the lecture slides. {SUBJECTS.length} core subjects across {PARTS.length} parts;{" "}
           {ready} have content so far.
+        </p>
+        <p className="mt-2 text-sm text-muted">
+          Taking another subject?{" "}
+          <Link href="/contribute" className="font-medium text-accent hover:underline">
+            Add its questions
+          </Link>{" "}
+          so the next batch can use them.
         </p>
       </header>
 
