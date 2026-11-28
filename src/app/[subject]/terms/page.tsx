@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getCourse } from "@/courses";
+import { COURSES, getCourse } from "@/courses";
 import TermsList from "@/components/TermsList";
 
 type P = PageProps<"/[subject]/terms">;
+
+export function generateStaticParams() {
+  return Object.values(COURSES).map((c) => ({ subject: c.slug }));
+}
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const course = getCourse((await params).subject);

@@ -28,6 +28,10 @@ A Next.js 16 + React 19 + Tailwind 4 study app for the user's CS259 subjects. It
 | `.github/ISSUE_TEMPLATE/`, `src/data/site.ts` | Issue forms (wrong question, bug, subject material, resource) and the prefilled links to them |
 | `src/app/[subject]/…` | Overview, `notes/[chapter]`, `terms`, `history`, `exam/[id]` and `exam/[id]/practice` (no history page; the answer log only feeds the progress stats) |
 
+## Deployment
+
+Static export (`output: "export"` in `next.config.ts`) to Cloudflare Pages: build command `npm run build`, output directory `out`, `NODE_VERSION=22`. So every dynamic route needs `generateStaticParams`, and `cacheComponents` / `partialPrefetching` stay off (PPR can't run in export mode). No server features: no route handlers, cookies, rewrites or server actions. Segment prefetch requests (`__next.<segment>.__PAGE__.txt`) 404 on the static host; Next falls back to the full `.txt` payload, so navigation still works.
+
 ## Adding a subject
 
 1. Extract the slide text (`.pptx` is a zip; read `ppt/slides/slideN.xml`). Look at slide images for formulas or tables that aren't text.
