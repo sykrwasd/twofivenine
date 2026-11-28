@@ -16,7 +16,7 @@ A Next.js 16 + React 19 + Tailwind 4 study app for the user's CS259 subjects. It
 
 | Path | What it holds |
 |---|---|
-| `src/data/subjects.ts` | Sidebar subjects. Set `ready: true` once a subject has content |
+| `src/data/subjects.ts` | Core CS259 subjects grouped by `part` (1–7; `CURRENT_PART` opens by default). No electives, LCC, CTU or EET. Set `ready: true` once a subject has content |
 | `src/courses/types.ts` | `Course`, `Chapter` (note blocks), `Mcq`, `Tf`, `Term`, `Paper` |
 | `src/courses/<slug>/` | One folder per subject: `chapters.ts` (notes), `questions.ts` (`MCQ`, `TF`), `terms.ts`, `index.ts` (course + papers) |
 | `src/courses/index.ts` | `COURSES` registry keyed by slug |
