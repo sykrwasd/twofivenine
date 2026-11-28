@@ -66,10 +66,6 @@ Next.js 16, React 19 and Tailwind CSS 4, all static.
 | `src/lib/exams.ts` | Builds the mock papers and grades them |
 | `src/app/` | Pages: home, subject, notes, key terms, exams, contribute |
 
-## Credits
-
-Made by [sykrwasd](https://github.com/sykrwasd), with notes and questions contributed by CS259 students.
-
 ## Disclaimer
 
 This is unofficial study material made by students. If anything here disagrees with your lecture slides or your lecturer, they win.

@@ -1,9 +1,6 @@
 /** Where contributions and reports go. The repository must be public for these links to work for others. */
 export const REPO_URL = "https://github.com/sykrwasd/twofivenine";
 
-/** Shown as "Made by" in the sidebar and home page footer. */
-export const AUTHOR = { name: "sykrwasd", url: "https://github.com/sykrwasd" };
-
 /** A new-issue link that opens one of the forms in .github/ISSUE_TEMPLATE with fields filled in. */
 export function issueUrl(template: string, title: string, fields: Record<string, string> = {}) {
   const q = new URLSearchParams({ template, title, ...fields });

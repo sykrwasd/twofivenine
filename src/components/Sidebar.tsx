@@ -6,7 +6,7 @@ import { useState } from "react";
 import { PARTS, SUBJECTS, slug, type Subject } from "@/data/subjects";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
-import { AUTHOR, bugUrl } from "@/data/site";
+import { bugUrl } from "@/data/site";
 
 const item = (active: boolean) =>
   `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
@@ -119,12 +119,6 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
       >
         Report a problem ↗
       </a>
-      <p className="mt-auto px-3 pt-6 text-xs text-muted">
-        Made by{" "}
-        <a href={AUTHOR.url} target="_blank" rel="noreferrer" className="font-semibold text-accent hover:underline">
-          {AUTHOR.name}
-        </a>
-      </p>
     </nav>
   );
 }

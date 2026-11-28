@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AUTHOR, REPO_URL } from "@/data/site";
+import { REPO_URL } from "@/data/site";
 import { PARTS, SUBJECTS, slug, type Subject } from "@/data/subjects";
 
 function SubjectCard({ s }: { s: Subject }) {
@@ -59,13 +59,7 @@ export default function Home() {
       </div>
 
       <footer className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs text-muted">
-        <p>
-          Made by{" "}
-          <a href={AUTHOR.url} target="_blank" rel="noreferrer" className="font-semibold text-accent hover:underline">
-            {AUTHOR.name}
-          </a>{" "}
-          for every CS259 student.
-        </p>
+        <p>For every CS259 student.</p>
         <p className="flex gap-4">
           <Link href="/contribute" className="hover:text-accent">
             Contribute
