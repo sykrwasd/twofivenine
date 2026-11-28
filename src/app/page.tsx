@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CURRENT_PART, PARTS, SUBJECTS, slug, type Subject } from "@/data/subjects";
+import { AUTHOR, REPO_URL } from "@/data/site";
+import { PARTS, SUBJECTS, slug, type Subject } from "@/data/subjects";
 
 function SubjectCard({ s }: { s: Subject }) {
   return (
@@ -22,8 +23,6 @@ function SubjectCard({ s }: { s: Subject }) {
 }
 
 export default function Home() {
-  // This semester first, then the other parts in order.
-  const ordered = [...PARTS].sort((a, b) => Number(b.part === CURRENT_PART) - Number(a.part === CURRENT_PART) || a.part - b.part);
   const ready = SUBJECTS.filter((s) => s.ready).length;
 
   return (
@@ -47,12 +46,9 @@ export default function Home() {
       </header>
 
       <div className="space-y-12">
-        {ordered.map(({ part, subjects }) => (
+        {PARTS.map(({ part, subjects }) => (
           <section key={part}>
-            <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wide text-muted uppercase">
-              Part {part}
-              {part === CURRENT_PART && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] text-accent">This semester</span>}
-            </h2>
+            <h2 className="mb-4 text-sm font-semibold tracking-wide text-muted uppercase">Part {part}</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {subjects.map((s) => (
                 <SubjectCard key={s.code} s={s} />
@@ -61,6 +57,24 @@ export default function Home() {
           </section>
         ))}
       </div>
+
+      <footer className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs text-muted">
+        <p>
+          Made by{" "}
+          <a href={AUTHOR.url} target="_blank" rel="noreferrer" className="font-semibold text-accent hover:underline">
+            {AUTHOR.name}
+          </a>{" "}
+          for every CS259 student.
+        </p>
+        <p className="flex gap-4">
+          <Link href="/contribute" className="hover:text-accent">
+            Contribute
+          </Link>
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="hover:text-accent">
+            GitHub ↗
+          </a>
+        </p>
+      </footer>
     </main>
   );
 }

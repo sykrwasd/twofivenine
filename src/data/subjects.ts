@@ -8,9 +8,6 @@ export type Subject = {
   ready?: boolean;
 };
 
-/** The part being taken now; it's open by default and listed first on the home page. */
-export const CURRENT_PART = 4;
-
 // Core CS259 subjects that have a folder in the shared Google Drive (see src/data/resources.ts).
 // Left out: electives, LCC, CTU, EET699, and core subjects with no Drive folder (CSP600, CSP650, CST688).
 export const SUBJECTS: Subject[] = [

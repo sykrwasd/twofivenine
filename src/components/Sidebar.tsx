@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { CURRENT_PART, PARTS, SUBJECTS, slug, type Subject } from "@/data/subjects";
+import { PARTS, SUBJECTS, slug, type Subject } from "@/data/subjects";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
-import { bugUrl } from "@/data/site";
+import { AUTHOR, bugUrl } from "@/data/site";
 
 const item = (active: boolean) =>
   `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
@@ -17,7 +17,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const under = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const activePart = SUBJECTS.find((s) => under(`/${slug(s.code)}`))?.part;
-  // The current part and the part being viewed are open by default; a heading click overrides that.
+  // Only the part being viewed is open by default; a heading click overrides that.
   const [overrides, setOverrides] = useState<Map<number, boolean>>(() => new Map());
   // Opening a subject always shows its part, even if that part was collapsed by hand earlier.
   const [seenPart, setSeenPart] = useState(activePart);
@@ -29,7 +29,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
       setOverrides(next);
     }
   }
-  const isOpen = (part: number) => overrides.get(part) ?? (part === CURRENT_PART || part === activePart);
+  const isOpen = (part: number) => overrides.get(part) ?? part === activePart;
   const toggle = (part: number) => setOverrides((prev) => new Map(prev).set(part, !isOpen(part)));
 
   function SubjectLink({ s }: { s: Subject }) {
@@ -119,6 +119,12 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
       >
         Report a problem ↗
       </a>
+      <p className="mt-auto px-3 pt-6 text-xs text-muted">
+        Made by{" "}
+        <a href={AUTHOR.url} target="_blank" rel="noreferrer" className="font-semibold text-accent hover:underline">
+          {AUTHOR.name}
+        </a>
+      </p>
     </nav>
   );
 }
