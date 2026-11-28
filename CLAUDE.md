@@ -30,7 +30,7 @@ A Next.js 16 + React 19 + Tailwind 4 study app for the user's CS259 subjects. It
 
 ## Deployment
 
-Static export (`output: "export"` in `next.config.ts`) to Cloudflare Pages: build command `npm run build`, output directory `out`, `NODE_VERSION=22`. So every dynamic route needs `generateStaticParams`, and `cacheComponents` / `partialPrefetching` stay off (PPR can't run in export mode). No server features: no route handlers, cookies, rewrites or server actions. Segment prefetch requests (`__next.<segment>.__PAGE__.txt`) 404 on the static host; Next falls back to the full `.txt` payload, so navigation still works.
+Static export (`output: "export"` in `next.config.ts`) served by Cloudflare Workers as static assets. `wrangler.jsonc` points `assets.directory` at `out/`; without it, `wrangler deploy` auto-detects Next.js and tries the OpenNext adapter, which fails. Cloudflare build settings: build command `npm run build`, deploy command `npx wrangler deploy`, `NODE_VERSION=22`. Check locally with `npx wrangler deploy --dry-run` or `npx wrangler dev` after a build. Because it's a static export, every dynamic route needs `generateStaticParams`, and `cacheComponents` / `partialPrefetching` stay off (PPR can't run in export mode). No server features: no route handlers, cookies, rewrites or server actions. Segment prefetch requests (`__next.<segment>.__PAGE__.txt`) 404 on the static host; Next falls back to the full `.txt` payload, so navigation still works.
 
 ## Adding a subject
 
