@@ -1,8 +1,10 @@
 # Contributing to TWOFIVENINE
 
-TWOFIVENINE is a study room for every core subject in CS259, from Part 1 to Part 7. Each subject already has a page, and anyone from any Part can add to it. You can help without writing any code. The same guide is on the site at `/contribute`.
+TWOFIVENINE is a study room for every core subject in CS259, from Part 1 to Part 6. Each subject already has a page, and anyone from any Part can add to it. You can help without writing any code. The same guide is on the site at `/contribute`.
 
 ## 1. Add a subject
+
+> **Disclaimer:** Make sure your lecturer has consented to their slides being fed to an AI before you generate notes or questions. If you're not sure, ask them.
 
 1. Open the subject's page on the site. Its **Help build** card has an AI prompt with the subject already filled in. Copy it.
 2. In Claude or ChatGPT, attach all the lecture slides for the subject and paste the prompt.

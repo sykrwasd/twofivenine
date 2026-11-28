@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ConsentNote from "@/components/ConsentNote";
 import PromptBox from "@/components/PromptBox";
 import { buildPrompt } from "@/data/prompt";
 import { DRIVE_ROOT } from "@/data/resources";
@@ -33,12 +34,13 @@ export default function ContributePage() {
       </p>
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Help the next batch</h1>
       <p className="mt-3 text-[15px] leading-relaxed text-muted">
-        TWOFIVENINE is for every CS259 subject, from Part 1 to Part 7. Whatever Part you&apos;re in, you can add your subject, share resources, or tell us
+        TWOFIVENINE is for every CS259 subject, from Part 1 to Part 6. Whatever Part you&apos;re in, you can add your subject, share resources, or tell us
         when something is wrong. No coding needed.
       </p>
 
       <div className="mt-8 space-y-5">
         <Section id="subject" eyebrow="1 · Add a subject" title="Turn your slides into notes and quizzes">
+          <ConsentNote />
           <ol className="list-decimal space-y-1.5 pl-5 marker:text-accent">
             <li>Copy the prompt. For a prompt with your subject already filled in, open its page from the list below.</li>
             <li>In Claude or ChatGPT, attach all the lecture slides for the subject and paste the prompt.</li>

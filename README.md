@@ -35,6 +35,8 @@ You don't need to code. Each subject without questions has a **Help build** card
 2. Paste it into Claude or ChatGPT with the subject's lecture slides attached.
 3. Send the answer through a GitHub issue.
 
+> **Disclaimer:** Make sure your lecturer has consented to their slides being fed to an AI before you generate notes or questions.
+
 You can also share notes, past year questions or tutorials, or report a wrong question. See [CONTRIBUTING.md](CONTRIBUTING.md) or the site's **Contribute** page.
 
 ## Running it locally

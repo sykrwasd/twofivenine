@@ -2,6 +2,7 @@ import Link from "next/link";
 import { buildPrompt } from "@/data/prompt";
 import { subjectMaterialUrl } from "@/data/site";
 import type { Subject } from "@/data/subjects";
+import ConsentNote from "./ConsentNote";
 import PromptBox from "./PromptBox";
 
 /** Shown on a subject page with no questions yet: a ready-made AI prompt to build it. */
@@ -14,9 +15,11 @@ export default function ContributeCard({ subject }: { subject: Subject }) {
         Taking {subject.code}? You can add its notes and quizzes in a few minutes with an AI chat, no coding needed.
       </p>
 
+      <ConsentNote className="mt-5" />
+
       <ol className="mt-5 space-y-3 text-sm">
         {[
-          <>Copy the prompt below. It already has {subject.code} filled in.</>,
+          <>Check that your lecturer is okay with it, then copy the prompt below. It already has {subject.code} filled in.</>,
           <>Open Claude or ChatGPT, attach all your {subject.code} lecture slides, and paste the prompt.</>,
           <>
             Send the AI&apos;s answer (and the slides) through{" "}

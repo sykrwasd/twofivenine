@@ -3,6 +3,13 @@ description: Share lecture slides or questions so a subject can be added.
 title: "[Subject] "
 labels: ["new-subject"]
 body:
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Lecturer consent
+      options:
+        - label: My lecturer has consented to their slides being fed to an AI to generate notes and questions.
+          required: true
   - type: input
     id: subject
     attributes:
