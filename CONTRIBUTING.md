@@ -22,7 +22,7 @@ Comfortable with git? You can open a pull request with those steps yourself.
 
 ## 2. Share resources
 
-Every subject has three resource folders: **Senior's Project**, **Past Year Questions** and **Lecture Notes**. Open a **Resource for a subject** issue with a link (a Google Drive folder works) or the file, and say where it's from. Resources are listed in `src/data/resources.ts` and show up in the subject's *Resources* section. Files go in `public/resources/<slug>/`.
+Every subject's resources live in the shared Google Drive (`[AIS] NOTES CDCS259`), in four folders: **Lecture Notes**, **Past Year Questions**, **Tutorials** and **Senior's Project**. Open a **Resource for a subject** issue with a link or the file, and say where it's from. It gets added to the Drive; the links in `src/data/resources.ts` point at the Drive folders, so they don't change.
 
 ## 3. Report a problem
 

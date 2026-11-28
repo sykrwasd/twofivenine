@@ -11,9 +11,8 @@ export type Subject = {
 /** The part being taken now; it's open by default and listed first on the home page. */
 export const CURRENT_PART = 4;
 
-// Core subjects of the CS259 study plan. Electives (HBU, TAC, DSC551, ICT551, ISP688, STA572) are left out,
-// and so are the language and general subjects the user asked to skip (LCC, CTU, EET699 English Exit Test).
-// DSC651 isn't in the study plan but is on the Part 4 timetable, so it stays.
+// Core CS259 subjects that have a folder in the shared Google Drive (see src/data/resources.ts).
+// Left out: electives, LCC, CTU, EET699, and core subjects with no Drive folder (CSP600, CSP650, CST688).
 export const SUBJECTS: Subject[] = [
   { part: 1, code: "CSC401", name: "Fundamentals of Computer Science" },
   { part: 1, code: "CSC413", name: "Introduction to Interactive Multimedia" },
@@ -35,21 +34,15 @@ export const SUBJECTS: Subject[] = [
   { part: 4, code: "ISP543", name: "Knowledge Based Systems" },
   { part: 4, code: "ISP560", name: "Machine Learning", ready: true },
   { part: 4, code: "ISP565", name: "Data Mining", ready: true },
-  { part: 4, code: "ISP568", name: "Fuzzy Logic Systems" },
-  { part: 4, code: "DSC651", name: "Data Representation and Reporting Techniques" },
 
-  { part: 5, code: "CSP600", name: "Project Formulation" },
   { part: 5, code: "ISP610", name: "Business Data Analytics" },
   { part: 5, code: "ISP611", name: "Optimization Algorithms and Application" },
   { part: 5, code: "ISP640", name: "Computing Project Management" },
   { part: 5, code: "STA416", name: "Applied Probability and Statistics" },
 
-  { part: 6, code: "CSP650", name: "Project" },
   { part: 6, code: "ENT600", name: "Technology Entrepreneurship" },
   { part: 6, code: "ICT652", name: "Ethical, Social, and Professional Issues in ICT" },
   { part: 6, code: "ISP624", name: "Special Topics in Artificial Intelligence" },
-
-  { part: 7, code: "CST688", name: "Computing Science Industrial Training" },
 ];
 
 /** Parts in order, each with its subjects. */

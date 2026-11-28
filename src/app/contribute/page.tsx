@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PromptBox from "@/components/PromptBox";
 import { buildPrompt } from "@/data/prompt";
+import { DRIVE_ROOT } from "@/data/resources";
 import { REPO_URL, bugUrl, issueUrl } from "@/data/site";
 import { SUBJECTS, slug } from "@/data/subjects";
 
@@ -70,11 +71,16 @@ export default function ContributePage() {
           </div>
         </Section>
 
-        <Section id="resources" eyebrow="2 · Resources" title="Share projects, past years and notes">
+        <Section id="resources" eyebrow="2 · Resources" title="Share notes, past years, tutorials and projects">
           <p>
-            Every subject has three resource folders: <span className="font-medium text-foreground">Senior&apos;s Project</span>,{" "}
-            <span className="font-medium text-foreground">Past Year Questions</span> and <span className="font-medium text-foreground">Lecture Notes</span>.
-            Share a link (e.g. a Google Drive folder) or a file, and say where it&apos;s from.
+            Every subject&apos;s resources live in the shared{" "}
+            <a href={DRIVE_ROOT} target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">
+              Google Drive
+            </a>
+            , in four folders: <span className="font-medium text-foreground">Lecture Notes</span>,{" "}
+            <span className="font-medium text-foreground">Past Year Questions</span>, <span className="font-medium text-foreground">Tutorials</span> and{" "}
+            <span className="font-medium text-foreground">Senior&apos;s Project</span>. Got something that&apos;s missing? Share a link or the file and say
+            where it&apos;s from.
           </p>
           <a href={issueUrl("resource.yml", "[Resource] ")} target="_blank" rel="noreferrer" className={btn}>
             Share a resource

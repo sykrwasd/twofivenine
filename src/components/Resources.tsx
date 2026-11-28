@@ -1,4 +1,4 @@
-import { RESOURCE_FOLDERS, resourcesFor } from "@/data/resources";
+import { RESOURCE_FOLDERS, SUBJECT_DRIVE, resourcesFor } from "@/data/resources";
 import { resourceUrl } from "@/data/site";
 
 function FolderIcon({ filled }: { filled: boolean }) {
@@ -9,19 +9,27 @@ function FolderIcon({ filled }: { filled: boolean }) {
   );
 }
 
-/** A subject's three resource folders: Senior's Project, Past Year Questions and Lecture Notes. */
+/** A subject's resource folders (lecture notes, past years, tutorials, seniors' projects) from the shared Google Drive. */
 export default function Resources({ code }: { code: string }) {
   const all = resourcesFor(code);
+  const drive = SUBJECT_DRIVE[code.toUpperCase()];
 
   return (
     <section id="resources" className="scroll-mt-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">Resources</h2>
-        <a href={resourceUrl(code)} target="_blank" rel="noreferrer" className="text-sm font-medium text-muted transition hover:text-accent">
-          Share one ↗
-        </a>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          {drive && (
+            <a href={drive} target="_blank" rel="noreferrer" className="text-accent transition hover:underline">
+              Open in Google Drive ↗
+            </a>
+          )}
+          <a href={resourceUrl(code)} target="_blank" rel="noreferrer" className="text-muted transition hover:text-accent">
+            Share one ↗
+          </a>
+        </div>
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {RESOURCE_FOLDERS.map(({ kind, label, empty }) => {
           const items = all.filter((r) => r.kind === kind);
           return (

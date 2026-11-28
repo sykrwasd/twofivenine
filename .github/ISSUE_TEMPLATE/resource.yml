@@ -1,5 +1,5 @@
 name: Resource for a subject
-description: Share a senior's project, past year questions or lecture notes for a subject.
+description: Share lecture notes, past year questions, tutorials or a senior's project for a subject.
 title: "[Resource] "
 labels: ["resource"]
 body:
@@ -15,9 +15,10 @@ body:
     attributes:
       label: Type
       options:
-        - Senior's project
-        - Past year questions
         - Lecture notes
+        - Past year questions
+        - Tutorial / exercise / test
+        - Senior's project
     validations:
       required: true
   - type: textarea

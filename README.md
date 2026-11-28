@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TWOFIVENINE
 
-## Getting Started
+A study room for **CS259 – Bachelor of Information Systems (Hons.) Intelligent Systems Engineering** at UiTM. Every core subject from Part 1 to Part 6 has its own page with notes, key terms, mock papers and links to shared resources.
 
-First, run the development server:
+## What's inside
+
+- **Chapter notes** condensed from the lecture slides, with tables, worked examples and exam tips.
+- **Key terms**, searchable and filterable by chapter.
+- **Mock papers**: five per subject, each with 30 multiple-choice and 20 true/false questions. Every question is theory and concepts only and comes with an explanation and slide reference.
+  - **Practice mode** is untimed and shows each answer as soon as you pick it.
+  - **Real mode** has a 60-minute timer and shows the answers on submit.
+- **Progress tracking**, saved in your browser. There are no accounts and no database.
+- **Resources**: each subject links to its folders in the shared Google Drive: Lecture Notes, Past Year Questions, Tutorials & Tests, and Senior's Project.
+- **Report a problem**: a link under every answered question opens a GitHub issue with the question filled in.
+- Dark mode by default, with a light mode toggle.
+
+## Subjects
+
+| Part | Subjects |
+|---|---|
+| 1 | CSC401, CSC413, CSC415, MAT406, MGT400 |
+| 2 | ACC407, CSC435, ISP451, ITT400, MAT421 |
+| 3 | ICT501, ISP500, ISP542, MAT415 |
+| 4 | ISP543, **ISP560 Machine Learning**, **ISP565 Data Mining** |
+| 5 | ISP610, ISP611, ISP640, STA416 |
+| 6 | ENT600, ICT652, ISP624 |
+
+Subjects in **bold** have notes and mock papers. The others have a resources page and are waiting for someone to add their questions.
+
+## Contributing
+
+You don't need to code. Each subject without questions has a **Help build** card with a ready-made AI prompt:
+
+1. Copy the prompt from the subject's page. Its code and name are already filled in.
+2. Paste it into Claude or ChatGPT with the subject's lecture slides attached.
+3. Send the answer through a GitHub issue.
+
+You can also share notes, past year questions or tutorials, or report a wrong question. See [CONTRIBUTING.md](CONTRIBUTING.md) or the site's **Contribute** page.
+
+## Running it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Before opening a pull request, run:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npx eslint
+npx next build
+```
 
-## Learn More
+## How it's built
 
-To learn more about Next.js, take a look at the following resources:
+Next.js 16, React 19 and Tailwind CSS 4, all static.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Path | What it holds |
+|---|---|
+| `src/data/subjects.ts` | The subject list, grouped by part |
+| `src/data/resources.ts` | Google Drive folder links for each subject |
+| `src/courses/<subject>/` | A subject's notes, questions, key terms and papers |
+| `src/lib/exams.ts` | Builds the mock papers and grades them |
+| `src/app/` | Pages: home, subject, notes, key terms, exams, contribute |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Disclaimer
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This is unofficial study material made by students. If anything here disagrees with your lecture slides or your lecturer, they win.

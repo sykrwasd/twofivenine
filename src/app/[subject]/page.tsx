@@ -48,8 +48,8 @@ async function SubjectContent({ params }: Pick<PageProps<"/[subject]">, "params"
         <CourseHome course={course} />
       ) : (
         <div className="space-y-10">
-          <ContributeCard subject={subject} />
           <Resources code={subject.code} />
+          <ContributeCard subject={subject} />
         </div>
       )}
     </main>

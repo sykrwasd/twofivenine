@@ -16,7 +16,7 @@ A Next.js 16 + React 19 + Tailwind 4 study app for the user's CS259 subjects. It
 
 | Path | What it holds |
 |---|---|
-| `src/data/subjects.ts` | Core CS259 subjects grouped by `part` (1–7; `CURRENT_PART` opens by default). No electives, LCC, CTU or EET. Set `ready: true` once a subject has content |
+| `src/data/subjects.ts` | Core CS259 subjects that have a folder in the shared Drive, grouped by `part` (1–6; `CURRENT_PART` opens by default). No electives, LCC, CTU or EET. Set `ready: true` once a subject has content |
 | `src/courses/types.ts` | `Course`, `Chapter` (note blocks), `Mcq`, `Tf`, `Term`, `Paper` |
 | `src/courses/<slug>/` | One folder per subject: `chapters.ts` (notes), `questions.ts` (`MCQ`, `TF`), `terms.ts`, `index.ts` (course + papers) |
 | `src/courses/index.ts` | `COURSES` registry keyed by slug |
@@ -24,7 +24,7 @@ A Next.js 16 + React 19 + Tailwind 4 study app for the user's CS259 subjects. It
 | `src/lib/storage.ts`, `history.ts` | Saved attempts and the answer log behind the progress stats, keyed per subject |
 | `src/components/ExamRunner.tsx`, `QuestionView.tsx` | Exam UI ported from arab |
 | `src/app/contribute`, `CONTRIBUTING.md`, `src/data/prompt.ts` | Contribution guide. Students contribute by pasting `buildPrompt()` plus their slides into an AI and sending the output as a GitHub issue. Empty subjects show `ContributeCard` with the prompt filled in |
-| `src/data/resources.ts`, `public/resources/<slug>/` | Each subject's *Resources*: three folders, Senior's Project (`project`), Past Year Questions (`pyq`) and Lecture Notes (`notes`) |
+| `src/data/resources.ts` | Links to the shared Google Drive: each subject's folder (`SUBJECT_DRIVE`) and its subfolders by kind: `notes`, `pyq`, `tutorial`, `project`. Files stay in Drive, not in git |
 | `.github/ISSUE_TEMPLATE/`, `src/data/site.ts` | Issue forms (wrong question, bug, subject material, resource) and the prefilled links to them |
 | `src/app/[subject]/…` | Overview, `notes/[chapter]`, `terms`, `history`, `exam/[id]` and `exam/[id]/practice` (no history page; the answer log only feeds the progress stats) |
 
