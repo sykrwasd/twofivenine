@@ -3,8 +3,8 @@ import Link from "next/link";
 import ConsentNote from "@/components/ConsentNote";
 import PromptBox from "@/components/PromptBox";
 import { buildPrompt } from "@/data/prompt";
-import { DRIVE_ROOT } from "@/data/resources";
-import { REPO_URL, bugUrl, issueUrl } from "@/data/site";
+import { DRIVE_ROOT, NO_DRIVE_FOLDER, SUBJECT_DRIVE, missingKinds, needsMaterials } from "@/data/resources";
+import { REPO_URL, bugUrl, issueUrl, resourceUrl } from "@/data/site";
 import { SUBJECTS, slug } from "@/data/subjects";
 
 export const metadata: Metadata = {
@@ -26,6 +26,7 @@ const btn = "inline-flex rounded-lg border border-line bg-surface-2 px-3.5 py-2 
 
 export default function ContributePage() {
   const waiting = SUBJECTS.filter((s) => !s.ready);
+  const needed = SUBJECTS.filter((s) => needsMaterials(s.code));
 
   return (
     <main className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
@@ -87,6 +88,56 @@ export default function ContributePage() {
           <a href={issueUrl("resource.yml", "[Resource] ")} target="_blank" rel="noreferrer" className={btn}>
             Share a resource
           </a>
+        </Section>
+
+        <Section id="missing" eyebrow="Help wanted" title="Missing materials">
+          <p>
+            These subjects have little or nothing in the shared Drive yet. If you took one of them, your old notes, past year questions, tutorials or
+            project would help a lot.
+          </p>
+          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line">
+            {needed.map((s) => (
+              <li key={s.code} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 bg-surface-2 px-4 py-3">
+                <div className="min-w-0">
+                  <Link href={`/${slug(s.code)}`} className="font-semibold text-foreground hover:text-accent">
+                    {s.code}
+                  </Link>
+                  <span className="ml-2 text-xs">Part {s.part}</span>
+                  <p className="text-xs">{s.name}</p>
+                  <p className="mt-0.5 text-xs text-bad">Missing: {missingKinds(s.code).join(", ")}</p>
+                </div>
+                <div className="flex shrink-0 gap-3 text-xs font-medium">
+                  {SUBJECT_DRIVE[s.code] && (
+                    <a href={SUBJECT_DRIVE[s.code]} target="_blank" rel="noreferrer" className="hover:text-accent">
+                      Drive ↗
+                    </a>
+                  )}
+                  <a href={resourceUrl(s.code)} target="_blank" rel="noreferrer" className="text-accent hover:underline">
+                    Share ↗
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div>
+            <p className="mb-2 text-xs font-semibold tracking-wide uppercase">No Drive folder yet ({NO_DRIVE_FOLDER.length})</p>
+            <p className="mb-2 text-xs">Nobody has started a folder for these. Share anything you have and one will be made.</p>
+            <div className="flex flex-wrap gap-2">
+              {NO_DRIVE_FOLDER.map((s) => (
+                <a
+                  key={s.code}
+                  href={resourceUrl(s.code)}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={s.name ? `${s.name} (Part ${s.part})` : `Part ${s.part}`}
+                  className="rounded-lg border border-line bg-surface-2 px-2.5 py-1 text-xs font-medium text-foreground transition hover:border-accent"
+                >
+                  {s.code}
+                  <span className="ml-1.5 text-muted">P{s.part}</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </Section>
 
         <Section id="report" eyebrow="3 · Report a problem" title="Found a mistake?">

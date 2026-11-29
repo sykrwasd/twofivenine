@@ -1,4 +1,5 @@
-import { RESOURCE_FOLDERS, SUBJECT_DRIVE, resourcesFor } from "@/data/resources";
+import Link from "next/link";
+import { RESOURCE_FOLDERS, SUBJECT_DRIVE, needsMaterials, resourcesFor } from "@/data/resources";
 import { resourceUrl } from "@/data/site";
 
 function FolderIcon({ filled }: { filled: boolean }) {
@@ -29,6 +30,15 @@ export default function Resources({ code }: { code: string }) {
           </a>
         </div>
       </div>
+      {needsMaterials(code) && (
+        <p className="mb-4 rounded-xl border border-bad/30 bg-bad-soft px-4 py-3 text-sm text-foreground">
+          <span className="font-semibold text-bad">Needs materials.</span> This subject has little in the shared Drive so far. Took it before? Your notes,
+          past years or project would help.{" "}
+          <Link href="/contribute#missing" className="font-medium text-accent hover:underline">
+            See what&apos;s missing
+          </Link>
+        </p>
+      )}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {RESOURCE_FOLDERS.map(({ kind, label, empty }) => {
           const items = all.filter((r) => r.kind === kind);

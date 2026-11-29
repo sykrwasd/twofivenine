@@ -24,7 +24,7 @@ A Next.js 16 + React 19 + Tailwind 4 study app for the user's CS259 subjects. It
 | `src/lib/storage.ts`, `history.ts` | Saved attempts and the answer log behind the progress stats, keyed per subject |
 | `src/components/ExamRunner.tsx`, `QuestionView.tsx` | Exam UI ported from arab |
 | `src/app/contribute`, `CONTRIBUTING.md`, `src/data/prompt.ts` | Contribution guide. Students contribute by pasting `buildPrompt()` plus their slides into an AI and sending the output as a GitHub issue. Empty subjects show `ContributeCard` with the prompt filled in |
-| `src/data/resources.ts` | Links to the shared Google Drive: each subject's folder (`SUBJECT_DRIVE`) and its subfolders by kind: `notes`, `pyq`, `tutorial`, `project`. Files stay in Drive, not in git |
+| `src/data/resources.ts` | Links to the shared Google Drive: each subject's folder (`SUBJECT_DRIVE`) and its subfolders by kind: `notes`, `pyq`, `tutorial`, `project`. Files stay in Drive, not in git. `needsMaterials()` (fewer than 2 filled folders) drives the "Needs materials" badges and the help-wanted list on /contribute; `NO_DRIVE_FOLDER` lists subjects with no Drive folder at all |
 | `.github/ISSUE_TEMPLATE/`, `src/data/site.ts` | Issue forms (wrong question, bug, subject material, resource) and the prefilled links to them |
 | `src/app/[subject]/…` | Overview, `notes/[chapter]`, `terms`, `history`, `exam/[id]` and `exam/[id]/practice` (no history page; the answer log only feeds the progress stats) |
 

@@ -111,3 +111,26 @@ export const RESOURCES: Resource[] = [
 ];
 
 export const resourcesFor = (code: string) => RESOURCES.filter((r) => r.subject.toUpperCase() === code.toUpperCase());
+
+/** A subject "needs materials" when the shared Drive has fewer than two of its folders filled. */
+export const needsMaterials = (code: string) => resourcesFor(code).length < 2;
+
+/** Folder labels this subject has nothing in yet. */
+export const missingKinds = (code: string) => {
+  const have = new Set(resourcesFor(code).map((r) => r.kind));
+  return RESOURCE_FOLDERS.filter((f) => !have.has(f.kind)).map((f) => f.label);
+};
+
+/**
+ * Subjects people take that have no folder in the shared Drive at all (some are electives, so they aren't
+ * subject pages on the site). Listed on the Contribute page so someone can start one.
+ */
+export const NO_DRIVE_FOLDER: { part: number; code: string; name?: string }[] = [
+  { part: 3, code: "DSC551", name: "Programming for Data Science" },
+  { part: 4, code: "DSC651", name: "Data Representation and Reporting Techniques" },
+  { part: 4, code: "ICT551", name: "Human Computer Interaction" },
+  { part: 4, code: "ISP568", name: "Fuzzy Logic Systems" },
+  { part: 5, code: "ISP688", name: "Intelligent Decision Making Support Systems" },
+  { part: 5, code: "ITT569" },
+  { part: 6, code: "STA572", name: "Time Series Analysis and Forecasting" },
+];

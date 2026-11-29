@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { needsMaterials } from "@/data/resources";
 import { REPO_URL } from "@/data/site";
 import { PARTS, SUBJECTS, slug, type Subject } from "@/data/subjects";
 
@@ -8,10 +9,15 @@ function SubjectCard({ s }: { s: Subject }) {
       href={`/${slug(s.code)}`}
       className="flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:border-accent hover:shadow-[0_1px_20px_-6px_rgba(0,0,0,0.25)]"
     >
-      <div
-        className={`flex h-9 w-9 items-center justify-center rounded-lg text-xs font-semibold ${s.ready ? "bg-accent text-white" : "bg-surface-2 text-muted"}`}
-      >
-        {s.code.slice(-3)}
+      <div className="flex items-start justify-between gap-2">
+        <div
+          className={`flex h-9 w-9 items-center justify-center rounded-lg text-xs font-semibold ${s.ready ? "bg-accent text-white" : "bg-surface-2 text-muted"}`}
+        >
+          {s.code.slice(-3)}
+        </div>
+        {needsMaterials(s.code) && (
+          <span className="rounded-full bg-bad-soft px-2 py-0.5 text-[10px] font-semibold tracking-wide text-bad uppercase">Needs materials</span>
+        )}
       </div>
       <h3 className="mt-3 text-lg font-semibold tracking-tight">{s.code}</h3>
       <p className="mt-1 text-sm text-muted">{s.name}</p>
