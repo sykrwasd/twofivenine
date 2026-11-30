@@ -20,10 +20,10 @@ A study room for **CS259 – Bachelor of Information Systems (Hons.) Intelligent
 |---|---|
 | 1 | CSC401, CSC413, CSC415, MAT406, MGT400 |
 | 2 | ACC407, CSC435, ISP451, ITT400, MAT421 |
-| 3 | ICT501, ISP500, ISP542, MAT415 |
-| 4 | ISP543, **ISP560 Machine Learning**, **ISP565 Data Mining** |
-| 5 | ISP610, ISP611, ISP640, STA416 |
-| 6 | ENT600, ICT652, ISP624 |
+| 3 | DSC551, ICT501, ISP500, ISP542, LCC401, MAT415 |
+| 4 | ISP543, **ISP560 Machine Learning**, **ISP565 Data Mining**, DSC651, ICT551, ISP568, LCC500 |
+| 5 | ISP610, ISP611, ISP640, STA416, ISP688, ITT569 |
+| 6 | ENT600, ICT652, ISP624, STA572 |
 
 Subjects in **bold** have notes and mock papers. The others have a resources page and are waiting for someone to add their questions.
 

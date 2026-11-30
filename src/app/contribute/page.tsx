@@ -3,7 +3,7 @@ import Link from "next/link";
 import ConsentNote from "@/components/ConsentNote";
 import PromptBox from "@/components/PromptBox";
 import { buildPrompt } from "@/data/prompt";
-import { DRIVE_ROOT, NO_DRIVE_FOLDER, SUBJECT_DRIVE, missingKinds, needsMaterials } from "@/data/resources";
+import { DRIVE_ROOT, SUBJECT_DRIVE, hasNoDriveFolder, missingKinds, needsMaterials } from "@/data/resources";
 import { REPO_URL, bugUrl, issueUrl, resourceUrl } from "@/data/site";
 import { SUBJECTS, slug } from "@/data/subjects";
 
@@ -26,7 +26,8 @@ const btn = "inline-flex rounded-lg border border-line bg-surface-2 px-3.5 py-2 
 
 export default function ContributePage() {
   const waiting = SUBJECTS.filter((s) => !s.ready);
-  const needed = SUBJECTS.filter((s) => needsMaterials(s.code));
+  const noFolder = SUBJECTS.filter((s) => hasNoDriveFolder(s.code));
+  const needed = SUBJECTS.filter((s) => needsMaterials(s.code) && !hasNoDriveFolder(s.code));
 
   return (
     <main className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
@@ -120,21 +121,19 @@ export default function ContributePage() {
             ))}
           </ul>
           <div>
-            <p className="mb-2 text-xs font-semibold tracking-wide uppercase">No Drive folder yet ({NO_DRIVE_FOLDER.length})</p>
+            <p className="mb-2 text-xs font-semibold tracking-wide uppercase">No Drive folder yet ({noFolder.length})</p>
             <p className="mb-2 text-xs">Nobody has started a folder for these. Share anything you have and one will be made.</p>
             <div className="flex flex-wrap gap-2">
-              {NO_DRIVE_FOLDER.map((s) => (
-                <a
+              {noFolder.map((s) => (
+                <Link
                   key={s.code}
-                  href={resourceUrl(s.code)}
-                  target="_blank"
-                  rel="noreferrer"
-                  title={s.name ? `${s.name} (Part ${s.part})` : `Part ${s.part}`}
+                  href={`/${slug(s.code)}`}
+                  title={`${s.name} (Part ${s.part})`}
                   className="rounded-lg border border-line bg-surface-2 px-2.5 py-1 text-xs font-medium text-foreground transition hover:border-accent"
                 >
                   {s.code}
                   <span className="ml-1.5 text-muted">P{s.part}</span>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
