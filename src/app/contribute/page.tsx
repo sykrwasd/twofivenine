@@ -47,11 +47,12 @@ export default function ContributePage() {
             <li>Copy the prompt. For a prompt with your subject already filled in, open its page from the list below.</li>
             <li>In Claude or ChatGPT, attach all the lecture slides for the subject and paste the prompt.</li>
             <li>
-              Send the answer and the slides through a{" "}
+              Open the{" "}
               <a href={issueUrl("subject-material.yml", "[Subject] ")} target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">
-                GitHub issue
+                GitHub form
               </a>
-              . It gets checked and added.
+              , fill in the subject name, and paste each of the 4 files the AI wrote into its own box. If a file is too long, attach it as a
+              .txt file. It gets checked and added.
             </li>
           </ol>
           <PromptBox prompt={buildPrompt()} />

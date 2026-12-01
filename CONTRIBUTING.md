@@ -8,7 +8,7 @@ TWOFIVENINE is a study room for every core subject in CS259, from Part 1 to Part
 
 1. Open the subject's page on the site. Its **Help build** card has an AI prompt with the subject already filled in. Copy it.
 2. In Claude or ChatGPT, attach all the lecture slides for the subject and paste the prompt.
-3. Open a **Material for a subject** issue and paste the AI's answer. Attach the slides too, so the content can be checked against them.
+3. Open an **Add a subject's notes and quiz** issue. Fill in the subject name, then paste each of the 4 files the AI wrote (`chapters.ts`, `questions.ts`, `terms.ts`, `index.ts`) into its own box. GitHub allows about 65,000 characters per issue, so if a file doesn't fit, save it as `.txt` and drag it into its box. Attaching the slides helps the content get checked.
 
 The prompt asks for notes, key terms, and at least 60 multiple-choice and 40 true/false questions. The questions are:
 

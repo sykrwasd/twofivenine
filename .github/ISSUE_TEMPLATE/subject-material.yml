@@ -1,8 +1,14 @@
-name: Material for a subject
-description: Share lecture slides or questions so a subject can be added.
+name: Add a subject's notes and quiz
+description: Send the 4 files the AI prompt made for a subject, so its notes and mock papers can go on the site.
 title: "[Subject] "
 labels: ["new-subject"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Get the AI prompt from the subject's page on the site, paste it into Claude or ChatGPT with **all** the lecture slides attached, then copy each file it writes into the matching box below.
+
+        **Too long to paste?** GitHub allows about 65,000 characters per issue. If a file doesn't fit, save it as a `.txt` file (for example `questions.txt`) and drag it into its box instead.
   - type: checkboxes
     id: consent
     attributes:
@@ -13,14 +19,45 @@ body:
   - type: input
     id: subject
     attributes:
-      label: Subject code and name
+      label: Subject name
+      description: Code and full name.
       placeholder: ISP542 Fundamentals of Artificial Intelligence
     validations:
       required: true
   - type: textarea
-    id: material
+    id: chapters
     attributes:
-      label: Slides or questions
-      description: Attach the lecture slides (drag files here) or paste questions with their answers and explanations.
+      label: chapters.ts
+      description: The notes for every chapter.
+      render: typescript
     validations:
       required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: questions.ts
+      description: The multiple-choice (MCQ) and true/false (TF) questions. Usually the longest file, so attach it as questions.txt if it doesn't fit.
+      render: typescript
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: terms.ts
+      description: The key terms.
+      render: typescript
+    validations:
+      required: true
+  - type: textarea
+    id: index
+    attributes:
+      label: index.ts
+      description: The subject's details and its papers.
+      render: typescript
+    validations:
+      required: true
+  - type: textarea
+    id: slides
+    attributes:
+      label: Lecture slides (optional)
+      description: Attach the slides you used, so the notes and questions can be checked against them.
