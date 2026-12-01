@@ -1,4 +1,6 @@
-# TWOFIVENINE
+<p align="center"><img src="src/app/icon.svg" width="96" height="96" alt="TWOFIVENINE logo"></p>
+
+<h1 align="center">TWOFIVENINE</h1>
 
 A study room for **CS259 – Bachelor of Information Systems (Hons.) Intelligent Systems Engineering** at UiTM. Every core subject from Part 1 to Part 6 has its own page with notes, key terms, mock papers and links to shared resources.
 

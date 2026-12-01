@@ -1,4 +1,4 @@
-name: Add a subject's notes and quiz
+name: "📚 Add a subject's notes and quiz"
 description: Attach the 4 files the AI prompt made for a subject, so its notes and mock papers can go on the site.
 title: "[Subject] "
 labels: ["new-subject"]

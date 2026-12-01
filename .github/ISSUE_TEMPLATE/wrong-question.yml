@@ -1,4 +1,4 @@
-name: Wrong or unclear question
+name: "❓ Wrong or unclear question"
 description: A question, answer or explanation is wrong, unclear or not from the slides.
 title: "[Question] "
 labels: ["question-fix"]

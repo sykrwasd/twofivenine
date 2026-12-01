@@ -1,4 +1,4 @@
-name: Bug report
+name: "🐞 Bug report"
 description: Something on the site doesn't work.
 title: "[Bug] "
 labels: ["bug"]
