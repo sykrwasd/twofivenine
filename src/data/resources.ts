@@ -108,6 +108,20 @@ export const RESOURCES: Resource[] = [
   R("LCC500", "tutorial", "Assessment 2", "1znQYnZOGxhCqWaZV6tFYmScRdv87RWCL"),
 
   // Part 5
+  R("ISP610", "notes", "Lecture notes", "1P5gkjF98IPh20HZjExi3BTQdlleFeyZT"),
+  R("ISP610", "pyq", "Past year questions", "1sgrfmtwbxFmMIl-b1aIa3ep3bbTCgaC"),
+  R("ISP610", "project", "Senior's project", "1RmLIr_QYknw2MxABfodeB4jj9A5HH4EN"),
+  R("ISP611", "notes", "Lecture notes", "1v2z7z3bEu0GpXPt6QUZz5_AcWv73VyaX"),
+  R("ISP611", "pyq", "Past year questions", "1J3L3-SY5QrqXrRW3Ahs5IED4TwKcWfTF"),
+  R("ISP611", "project", "Senior's project", "1wwOVSfbog31d9HJAgN3nAifTQirpFB1-"),
+  R("ISP640", "notes", "Lecture notes", "11A8c9AXrWQpUZT0XhCOx_kwvks8T7nftb"),
+  R("ISP640", "pyq", "Past year questions", "1OM8hPd6-irnBWNeJO_d8xJmmf0XSMfAw"),
+  R("ISP640", "project", "Senior's project", "18p6smjGU6TOK4D80tp_jrVRx5-Ka0kmU"),
+  R("ISP688", "notes", "Lecture notes", "1SBbnyXBBl6oByEa8ir9mnlbRxhaumbT8"),
+  R("ISP688", "pyq", "Past year questions", "1k_leflj8WfEiCN25k5I4C5EJdmx5q2EI"),
+  R("ISP688", "project", "Senior's project", "1Cfe0_Cph8qYmjMqkjxsDD5Kj-epEjlNR"),
+  R("ITT569",  "notes", "Lecture notes", "11goXEr0JRBfNSY0C5kggunxmLRtEhJ30V"),
+  R("ITT569", "pyq", "Past year questions", "1SxnDlmYQkHefLDK1_Bkp-UTarixXi6ZZ"),
   R("STA416", "pyq", "Past year questions", "1qgE-ir_LfGqmx2qbA92XS78A8xJZo_Fp"),
 
   // Part 6
