@@ -51,8 +51,8 @@ export default function ContributePage() {
               <a href={issueUrl("subject-material.yml", "[Subject] ")} target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">
                 GitHub form
               </a>
-              , fill in the subject name, and paste each of the 4 files the AI wrote into its own box. If a file is too long, attach it as a
-              .txt file. It gets checked and added.
+              , fill in the subject name, and attach the 4 files the AI made (chapters.ts, questions.ts, terms.ts, index.ts) zipped into one .zip.
+              It gets checked and added.
             </li>
           </ol>
           <PromptBox prompt={buildPrompt()} />

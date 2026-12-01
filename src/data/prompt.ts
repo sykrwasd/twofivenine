@@ -11,7 +11,9 @@ export function buildPrompt(subject?: Subject): string {
 
   return `You are helping me add the subject ${code} (${name}) to TWOFIVENINE, a study website for UiTM CS259 students. I have attached my lecture slides for this subject.
 
-Read every slide, then write four TypeScript files for the folder src/courses/${slug}/. Output each file in its own code block, with the file name above it.
+Read every slide, then write four TypeScript files for the folder src/courses/${slug}/: chapters.ts, questions.ts, terms.ts and index.ts.
+
+Give me the files to DOWNLOAD, ideally all four together in one .zip file. Only if you can't create files, output each file in its own code block with the file name above it.
 
 RULES
 - Use ONLY what is in the attached slides. Don't add outside facts.

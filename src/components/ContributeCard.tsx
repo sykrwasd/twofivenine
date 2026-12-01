@@ -26,7 +26,7 @@ export default function ContributeCard({ subject }: { subject: Subject }) {
             <a href={subjectMaterialUrl(subject.code, subject.name)} target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">
               the GitHub form
             </a>{" "}
-            and paste each of the 4 files the AI wrote (chapters, questions, terms, index) into its own box. It gets checked and added to the site.
+            and attach the 4 files the AI made, zipped into one .zip. It gets checked and added to the site.
           </>,
         ].map((step, i) => (
           <li key={i} className="flex gap-3">
