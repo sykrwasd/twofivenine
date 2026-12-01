@@ -56,6 +56,7 @@ export const SUBJECT_DRIVE: Record<string, string> = {
   ENT600: folder("1YEsa-tuUAHifHGXjl7xBEAUjrNjgMI8v"),
   ICT652: folder("1SXfUkoGYb_b_o22pGzb_UQfCzKj7_FEZ"),
   ISP624: folder("1HJnwnRHAk8WPFgbcFeO-S_tFiv11FM5g"),
+  ISP550: folder("1Cy6dRWz_4AYZZKMzCBcLBi5HOyWVzt2U"),
 };
 
 const R = (subject: string, kind: ResourceKind, title: string, id: string): Resource => ({ subject, kind, title, href: folder(id), detail: "Google Drive folder" });
@@ -113,6 +114,7 @@ export const RESOURCES: Resource[] = [
   R("ENT600", "project", "Senior's project", "1l2_Y95XSijBPmfejZhr3pjwCpF1dsfh9"),
   R("ICT652", "pyq", "Past year questions", "1cvqzME0AQJiWamyWbZt4R8ahN8HrMSO8"),
   R("ISP624", "project", "Senior's project", "1cKU_7o9MR0B52UZ2tcrP-YHtfALBE9rl"),
+  R("ISP550", "pyq", "Past year questions", "1u5ZXivkQSQYrZbT0RDUwUApp9pp9a10O"),
 ];
 
 export const resourcesFor = (code: string) => RESOURCES.filter((r) => r.subject.toUpperCase() === code.toUpperCase());
