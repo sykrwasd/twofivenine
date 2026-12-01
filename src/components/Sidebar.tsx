@@ -36,43 +36,19 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
     const href = `/${slug(s.code)}`;
     const active = under(href);
     return (
-      <>
-        <Link href={href} onClick={onNavigate} className={item(active)}>
-          <span
-            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[10px] font-semibold ${
-              active ? "bg-accent text-white" : s.ready ? "bg-accent-soft text-accent" : "border border-line bg-surface-2"
-            }`}
-          >
-            {s.code.slice(-3)}
-          </span>
-          <span className="min-w-0">
-            <span className="block">{s.code}</span>
-            <span className="block truncate text-xs font-normal text-muted">{s.name}</span>
-          </span>
-        </Link>
-        {active && s.ready && (
-          <div className="mb-1 ml-[1.6rem] flex flex-col border-l border-line pl-3">
-            {[
-              ["Overview", href],
-              ["Notes", `${href}/notes/1`],
-              ["Key terms", `${href}/terms`],
-              ["Resources", `${href}#resources`],
-            ].map(([label, to]) => {
-              const here = label === "Notes" ? pathname.startsWith(`${href}/notes`) : pathname === to;
-              return (
-                <Link
-                  key={label}
-                  href={to}
-                  onClick={onNavigate}
-                  className={`rounded-md px-2 py-1.5 text-[13px] transition ${here ? "font-semibold text-accent" : "text-muted hover:text-foreground"}`}
-                >
-                  {label}
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </>
+      <Link href={href} onClick={onNavigate} className={item(active)}>
+        <span
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[10px] font-semibold ${
+            active ? "bg-accent text-white" : s.ready ? "bg-accent-soft text-accent" : "border border-line bg-surface-2"
+          }`}
+        >
+          {s.code.slice(-3)}
+        </span>
+        <span className="min-w-0">
+          <span className="block">{s.code}</span>
+          <span className="block truncate text-xs font-normal text-muted">{s.name}</span>
+        </span>
+      </Link>
     );
   }
 

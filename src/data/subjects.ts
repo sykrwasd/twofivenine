@@ -39,7 +39,7 @@ export const SUBJECTS: Subject[] = [
   { part: 4, code: "LCC500", name: "English for Workplace Communication" },
 
   { part: 5, code: "ISP610", name: "Business Data Analytics" },
-  { part: 5, code: "ISP611", name: "Optimization Algorithms and Application" },
+  { part: 5, code: "ISP611", name: "Optimization Algorithms and Application", ready: true },
   { part: 5, code: "ISP640", name: "Computing Project Management" },
   { part: 5, code: "STA416", name: "Applied Probability and Statistics" },
   { part: 5, code: "ISP688", name: "Intelligent Decision Making Support Systems" },

@@ -35,7 +35,7 @@ Static export (`output: "export"` in `next.config.ts`) served by Cloudflare Work
 ## Adding a subject
 
 1. Extract the slide text (`.pptx` is a zip; read `ppt/slides/slideN.xml`). Look at slide images for formulas or tables that aren't text.
-2. Create `src/courses/<slug>/` like `isp560`, register it in `src/courses/index.ts`, and set `ready: true` in `subjects.ts`.
+2. Create `src/courses/<slug>/` like `isp560`, register it in `src/courses/index.ts`, and set `ready: true` in `subjects.ts`. The build fails if those two don't match. The sidebar has no per-subject sub-links, so nothing else needs updating.
 3. Each paper's chapters need at least 30 MCQ and 20 T/F in the pool. Keep T/F roughly half true.
 
 ## Testing
