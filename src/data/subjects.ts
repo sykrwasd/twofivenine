@@ -43,12 +43,13 @@ export const SUBJECTS: Subject[] = [
   { part: 5, code: "ISP640", name: "Computing Project Management" },
   { part: 5, code: "STA416", name: "Applied Probability and Statistics" },
   { part: 5, code: "ISP688", name: "Intelligent Decision Making Support Systems" },
-  { part: 5, code: "ITT569", name: "Elective (name to be confirmed)" },
+  { part: 5, code: "ITT569", name: "Internet of Things" },
 
   { part: 6, code: "ENT600", name: "Technology Entrepreneurship" },
   { part: 6, code: "ICT652", name: "Ethical, Social, and Professional Issues in ICT" },
   { part: 6, code: "ISP624", name: "Special Topics in Artificial Intelligence" },
   { part: 6, code: "STA572", name: "Time Series Analysis and Forecasting" },
+  { part: 6, code: "ISP550", name: "Information Systems Engineering" },
 ];
 
 /** Parts in order, each with its subjects. */
