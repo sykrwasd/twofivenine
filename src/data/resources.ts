@@ -118,6 +118,10 @@ export const RESOURCES: Resource[] = [
   R("ISP565", "notes", "Lecture notes", "10f-R9snqCIhg7WYZ3gvhFGclZIiq1iiT"),
   R("ISP565", "pyq", "Past year questions", "10oTKQTrsoEzaCmXJKr6U4YTcqL3ZE7dz"),
   R("ISP565", "project", "Senior's project", "1QAgsS6m3d76rwylNKLwnKW17cplnVSq1"),
+  R("DSC651", "notes", "Lecture notes", "1JKiIws0L2DElxGJ7V7FB6CiuLm1CEzA8"),
+  R("DSC651", "pyq", "Past year questions", "15rzFfzj80DGh7URah_BDq4eThL0xLqXq"),
+  R("DSC651", "project", "Senior's project", "1nl1s2FiutgWdkjUddpcVS3idv3OwYSK-"),
+  
   // Part 5
   R("ISP610", "notes", "Lecture notes", "1P5gkjF98IPh20HZjExi3BTQdlleFeyZT"),
   R("ISP610", "pyq", "Past year questions", "1sgrfmtwbxFmMIl-b1aIa3ep3bbTCgaC"),
