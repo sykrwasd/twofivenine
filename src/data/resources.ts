@@ -71,7 +71,10 @@ export const RESOURCES: Resource[] = [
   R("CSC415", "notes", "Lecture notes", "1-Yh3TKWxcouEvnG4Cw01xSYyEF7ntSb4"),
   R("CSC415", "pyq", "Past year questions", "1aHLFFAXD7FgkTXrg22vCVubjtrHHFEsN"),
   R("CSC415", "project", "Senior's project", "1a_7fTRCh7EndXPyKRwVvwzGI34BkINYT"),
+  R("MAT406", "notes", "Lecture notes", "1CxPxJeWqUgjHY2od6SFQ5DEzpZpkfGRG"),
+  R("MAT406", "pyq", "Past year questions", "1620P10SZff9x5xVGPdEJRay9HSI8NNnE"),
   R("MAT406", "project", "Senior's project", "12Fvb3Ptk9cCGx5Lbxjwn-YtQgpgR9quP"),
+  R("MGT400", "notes", "Lecture notes", "1lNJtNLwXp0scVEkeEl-uZJUQk5H6GY9e"),
   R("MGT400", "project", "Senior's project", "1ij_MikNOaZ6wpMHq1vRj9_QONSVtZdHE"),
 
   // Part 2
@@ -88,6 +91,8 @@ export const RESOURCES: Resource[] = [
   R("ITT400", "pyq", "Past year questions", "1qbdHHOddRquKtW0Ikbic020FAaqxJL0n"),
   R("ITT400", "tutorial", "Tutorials", "1XlFirZX6KCemE64KobukAmoc1Py1whUl"),
   R("ITT400", "project", "Senior's project", "1_7RW1heOE9VJmzpzWHe_WxvqiPNz1jRk"),
+  R("MAT421", "notes", "Lecture notes", "14eMHVQQERRtF8lxvxbprt8s57OE3BIGc"),
+  R("MAT421", "pyq", "Past year questions", "1pCmqcooEapOS6eQ7LFrcfJifdcOwoS-R"),
   R("MAT421", "tutorial", "Tutorials", "1Z3Ggu3aPlCTIjWJeE-9qV1GBimJIqh0p"),
 
   // Part 3
