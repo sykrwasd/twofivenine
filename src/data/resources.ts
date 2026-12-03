@@ -103,10 +103,15 @@ export const RESOURCES: Resource[] = [
   R("ISP500", "notes", "Lecture notes", "113v51SAS8AfyGDsY1cixKG7PJZp3qIl7"),
   R("ISP500", "pyq", "Past year questions", "118Fy1-0j0Fy7hOmdw6yucZ2oDfIKqBxD"),
   R("ISP500", "project", "Senior's project", "1A0kptpkUzvUh7KM1YpPFwqLiVzZF1tb-"),
+  R("ISP542", "notes", "Lecture notes", "1M_OmYw8efhGyVW3BXx-FPnthqmLy5Vo7"),
+  R("ISP542", "pyq", "Past year questions", "1KVrQxrJGmUfT060HiDATgT162DWPbPzZ"),
+  R("ISP542", "project", "Senior's project", "17yjuMBmNWSFlSZMqCAZBR22oiH5Hwxpw"),
   R("LCC401", "pyq", "Past year questions", "1btO5TVE4hPJXghzvkTFJ4QX_loyem74M"),
   R("LCC401", "project", "Senior's project", "1Q-GuzMLLNTC2rrrZpUE-GTT62ODuQ3sl"),
   R("MAT415", "notes", "Lecture notes", "1rMMcCVfyU1w7iXaoPCKfOmSaFKB43ytn"),
   R("MAT415", "pyq", "Past year questions", "15DrPCzBTn5As9YQnzQz4rhIM4fV92t-8"),
+  R("MAT415", "project", "Senior's project", "10FSIUbcH4uv895tZZdFo1yujUu4VWWV3"),
+  R("MAT415", "tutorial", "Tutorials", "1oq6g2Bqc2NCMW-QYKRhxIZIqqnX6EaD0"),
   
   // Part 4
   R("ISP560", "notes", "Lecture notes", "1FNO8hwJfGpV_nuPelACf9P5rvrtWbhVn"),
@@ -151,6 +156,10 @@ export const RESOURCES: Resource[] = [
   R("ICT652", "pyq", "Past year questions", "1cvqzME0AQJiWamyWbZt4R8ahN8HrMSO8"),
   R("ISP624", "project", "Senior's project", "1cKU_7o9MR0B52UZ2tcrP-YHtfALBE9rl"),
   R("ISP550", "pyq", "Past year questions", "1u5ZXivkQSQYrZbT0RDUwUApp9pp9a10O"),
+  R("STA572", "notes", "Lecture notes", "1GAq4eo3VNZAYOaXQh0OaQlTF1roOHQiL"),
+  R("STA572", "pyq", "Past year questions", "1SECW-vG0gDKnhEI36p53lDKzNtbsT6mz"),
+  R("STA572", "project", "Senior's project", "1uqtFOO4l6x9k7zEnw50tG2__Z0CF9l2a"),
+  
 ];
 
 export const resourcesFor = (code: string) => RESOURCES.filter((r) => r.subject.toUpperCase() === code.toUpperCase());
